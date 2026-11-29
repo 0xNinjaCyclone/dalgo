@@ -67,6 +67,7 @@ void tree_print2(Tree *t, TreeNode *node);
 void tree_free(void *ptr);
 void tree_cleanup(Tree **t);
 
+TreeNode *treenode_childat(TreeNode *pParent, size_t i);
 int treenode_numofchild(TreeNode *pParent);
 
 

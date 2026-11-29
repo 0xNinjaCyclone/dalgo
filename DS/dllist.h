@@ -36,6 +36,8 @@ int dllist_insert(DoublyLinkedList *l, void *item, int nItemSize, void *(* alloc
 int dllist_insertAtFirst(DoublyLinkedList *l, void *item, int nItemSize, void *(* allocate)(size_t), void (* deallocate)(void *), void (* print)(void *), int (* compare)(void *, void *));
 int dllist_insertAt(DoublyLinkedList *l, size_t lIdx, void *item, int nItemSize, void *(* allocate)(size_t), void (* deallocate)(void *), void (* print)(void *), int (* compare)(void *, void *));
 int dllist_updateAt(DoublyLinkedList *l, size_t lIdx, void *item);
+void *dllist_getitem(DoublyLinkedList *l);
+void *dllist_next(DoublyLinkedList *l);
 void *dllist_getitemAt(DoublyLinkedList *l, size_t lIdx);
 int dllist_delete(DoublyLinkedList *l);
 int dllist_deleteAtFirst(DoublyLinkedList *l);

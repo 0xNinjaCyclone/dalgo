@@ -175,6 +175,26 @@ int dllist_updateAt(DoublyLinkedList *l, size_t lIdx, void *item)
     return 1;
 }
 
+void *dllist_getitem(DoublyLinkedList *l) {
+    if ( dllist_empty(l) )
+        return NULL;
+
+    l->pLastAccessed = l->first;
+    l->ulLastAccessedIdx = 0;
+    return l->pLastAccessed->data;
+}
+
+void *dllist_next(DoublyLinkedList *l) {
+    if ( ++l->ulLastAccessedIdx == dllist_size(l) ) {
+        l->ulLastAccessedIdx = -1;
+        l->pLastAccessed = NULL;
+        return NULL;
+    }
+
+    l->pLastAccessed = l->pLastAccessed->next;
+    return l->pLastAccessed->data;
+}
+
 void *dllist_getitemAt(DoublyLinkedList *l, size_t lIdx)
 {
     DLNode *node;

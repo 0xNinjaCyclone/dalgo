@@ -438,6 +438,22 @@ void tree_cleanup(Tree **t)
     *t = NULL;
 }
 
+TreeNode *treenode_childat(TreeNode *pParent, size_t i)
+{
+    if ( !(pParent->pChild && i < treenode_numofchild(pParent)) )
+        return NULL;
+
+#ifdef USE_DALGO_STRUCTURES
+    return (TreeNode *) llist_getitemAt( (List *) pParent->pChild, i );
+#else
+    pParent = (TreeNode *) pParent->pChild;
+    while ( i-- )
+        pParent = pParent->pSibling;
+
+    return pParent;
+#endif
+}
+
 int treenode_numofchild(TreeNode *pParent)
 {
 #ifdef USE_DALGO_STRUCTURES

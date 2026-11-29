@@ -35,6 +35,8 @@ int llist_insert(List *l, void *item, int nItemSize, void *(* allocate)(size_t),
 int llist_insertAtFirst(List *l, void *item, int nItemSize, void *(* allocate)(size_t), void (* deallocate)(void *), void (* print)(void *), int (* compare)(void *, void *));
 int llist_insertAt(List *l, size_t lIdx, void *item, int nItemSize, void *(* allocate)(size_t), void (* deallocate)(void *), void (* print)(void *), int (* compare)(void *, void *));
 int llist_updateAt(List *l, size_t lIdx, void *item);
+void *llist_getitem(List *l);
+void *llist_next(List *l);
 void *llist_getitemAt(List *l, size_t lIdx);
 int llist_delete(List *l);
 int llist_deleteAtFirst(List *l);

@@ -149,6 +149,26 @@ int llist_updateAt(List *l, size_t lIdx, void *item)
     return 1;
 }
 
+void *llist_getitem(List *l) {
+    if ( llist_empty(l) )
+        return NULL;
+
+    l->pLastAccessed = l->first;
+    l->ulLastAccessedIdx = 0;
+    return l->pLastAccessed->data;
+}
+
+void *llist_next(List *l) {
+    if ( ++l->ulLastAccessedIdx == llist_size(l) ) {
+        l->ulLastAccessedIdx = -1;
+        l->pLastAccessed = NULL;
+        return NULL;
+    }
+
+    l->pLastAccessed = l->pLastAccessed->next;
+    return l->pLastAccessed->data;
+}
+
 void *llist_getitemAt(List *l, size_t lIdx)
 {
     LNode *node;
@@ -156,11 +176,8 @@ void *llist_getitemAt(List *l, size_t lIdx)
     if ( lIdx < 0 || lIdx >= llist_size(l) )
         return NULL;
 
-    if ( lIdx == 0 ) {
-        l->ulLastAccessedIdx = lIdx;
-        l->pLastAccessed = l->first;
-        return l->first->data;
-    }
+    if ( lIdx == 0 ) 
+        return llist_getitem( l );
 
     else if ( lIdx == llist_size(l) - 1 )
         return l->last->data;
